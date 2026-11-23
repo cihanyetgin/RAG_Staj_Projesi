@@ -1,0 +1,21 @@
+# Sanal ortam (kütüphaneler burada, çok büyük, Git'e eklenmez)
+.venv/
+
+# Python derleme dosyaları (otomatik oluşur, gereksiz)
+__pycache__/
+*.pyc
+*.pyo
+
+# Ortam değişkenleri dosyası (API key gibi gizli bilgiler burada)
+.env
+
+# ChromaDB veritabanı (çalışırken oluşur)
+chroma_db/
+
+# IDE ayarları
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+Thumbs.db
+.DS_Store

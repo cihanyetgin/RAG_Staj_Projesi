@@ -1,0 +1,22 @@
+# RAG Staj Projesi - Gerekli Kütüphaneler
+# Bu dosya projenin çalışması için gereken tüm kütüphaneleri listeler.
+# Yüklemek için: pip install -r requirements.txt
+
+# --- RAG Framework ---
+langchain                # RAG boru hattını kurmak için ana framework
+langchain-community      # Topluluk entegrasyonları (ChromaDB, dosya yükleyiciler)
+langchain-core           # LangChain çekirdek bileşenleri
+
+# --- Vektör Veritabanı ---
+chromadb                 # Vektörleri saklayan veritabanı
+
+# --- Doküman Okuma ---
+pymupdf                  # PDF dosyalarını okumak için
+python-docx              # Word (.docx) dosyalarını okumak için
+
+# --- Kullanıcı Arayüzü ---
+streamlit                # Web tabanlı arayüz oluşturmak için
+
+# --- Yardımcı ---
+python-dotenv            # .env dosyasından API key okumak için
+tiktoken                 # Token sayımı için (chunk boyutu hesaplama)
