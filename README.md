@@ -1,65 +1,91 @@
-# 📄 RAG Tabanlı Doküman Soru-Cevap Sistemi
+# RAG Tabanlı Doküman Soru-Cevap Sistemi
 
-PDF, Word ve TXT dokümanlarına soru sorabilen ve cevabın kaynağını gösteren akıllı bir soru-cevap sistemi.
+PDF, Word ve TXT dokümanlarına soru sorup cevabı **kaynağıyla birlikte** (dosya adı, sayfa, bölüm) gösteren bir sistem. Staj projesi olarak geliştiriliyor.
 
-## 🎯 Proje Amacı
+## Proje durumu
 
-Retrieval-Augmented Generation (RAG) mimarisini kullanarak kurumsal veya akademik dokümanlar üzerinde çalışan, **kaynak gösterimli** bir soru-cevap sistemi geliştirmek.
+| Hafta | Konu | Durum |
+|---|---|---|
+| 1 | RAG mantığı, araç seçimi, ortam kurulumu | Tamamlandı |
+| 2 | Doküman okuma, temizleme, chunking, metadata | Tamamlandı |
+| 3 | Embedding, ChromaDB, retriever | Sırada |
+| 4-6 | Cevap üretimi, arayüz, test ve rapor | Başlanmadı |
 
-## 🏗️ Mimari
+## Nasıl çalışıyor?
 
 ```
-Doküman Yükle → Parçalara Ayır → Vektöre Çevir → İlgili Parçayı Bul → Cevap Üret
+Doküman -> okuma ve temizleme -> parçalama -> vektöre çevirme -> ChromaDB
+                                                                    |
+Soru -> en benzer parçaları bul <-----------------------------------+
+     -> cevap üret -> cevap + kaynak
 ```
 
-## 🛠️ Kullanılan Teknolojiler
+Şu an yazılmış olanlar: okuma, temizleme ve parçalama.
 
-| Bileşen | Teknoloji |
-|---------|-----------|
-| Programlama Dili | Python |
-| RAG Framework | LangChain |
-| Vektör Veritabanı | ChromaDB |
-| Embedding Modeli | (belirlenecek) |
-| Arayüz | Streamlit |
-| Doküman Okuma | PyMuPDF, python-docx |
-
-## 📁 Proje Yapısı
+## Klasörler
 
 ```
 RAG_Staj_Projesi/
-├── src/                    # Kaynak kodlar
-│   ├── main.py             # Ana çalıştırma dosyası
-│   ├── document_loader.py  # Doküman yükleme
-│   ├── chunker.py          # Metin parçalama
-│   ├── embedder.py         # Vektöre çevirme
-│   ├── retriever.py        # İlgili parçaları getirme
-│   ├── generator.py        # Cevap üretme
-│   └── ui.py               # Kullanıcı arayüzü
-├── data/                   # Örnek dokümanlar
-├── tests/                  # Test dosyaları
-├── docs/                   # Dokümantasyon
-├── requirements.txt        # Kütüphane listesi
-└── README.md               # Bu dosya
+├── src/                      Kaynak kodlar
+│   ├── document_loader.py    PDF / Word / TXT okur, sayfa bilgisini saklar
+│   ├── text_cleaner.py       Metni temizler (boşluk, sayfa no, tekrar eden başlık)
+│   ├── chunker.py            Metni parçalara böler, kaynak bilgisi (metadata) ekler
+│   └── main.py               Dokümanları okuyup parçalayan örnek akış
+├── data/                     Örnek dokümanlar
+├── tests/                    Otomatik testler
+├── scripts/                  Yardımcı araçlar (deney, rapor üretme)
+├── docs/raporlar/            Haftalık raporlar (.md ve .pdf)
+└── requirements.txt          Gerekli kütüphaneler
 ```
 
-## 🚀 Kurulum
+## Kurulum
 
-```bash
-# 1. Repoyu klonla
-git clone https://github.com/KULLANICI_ADI/RAG_Staj_Projesi.git
+```powershell
+# 1. Projeyi indir
+git clone https://github.com/cihanyetgin/RAG_Staj_Projesi.git
 cd RAG_Staj_Projesi
 
-# 2. Sanal ortamı oluştur ve aktifleştir
+# 2. Sanal ortam oluştur ve aç
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 
-# 3. Kütüphaneleri yükle
+# 3. Kütüphaneleri kur
 pip install -r requirements.txt
-
-# 4. Uygulamayı çalıştır
-streamlit run src/ui.py
 ```
 
-## 📝 Lisans
+## Çalıştırma
 
-Bu proje staj çalışması kapsamında geliştirilmiştir.
+```powershell
+python src/main.py                              # dokümanları oku, parçala, özet göster
+python -m unittest discover -s tests -v         # testleri çalıştır (38 test)
+python scripts/chunk_denemesi.py                # chunk boyutu deneyi
+python scripts/rapor_olustur.py                 # raporları PDF'e çevir
+```
+
+## Chunk (parça) yapısı
+
+Her parça, kaynağını gösterebilmek için kimlik bilgisiyle birlikte tutulur:
+
+```python
+{
+    "content": "Ödünç alınan kitabın süresi ... en fazla 2 kez uzatılabilir.",
+    "metadata": {
+        "source": "ornek_kutuphane_yonergesi.txt",   # dosya adı
+        "page": 1,                                    # sayfa
+        "chunk_index": 4,                             # dosyadaki sırası
+        "chunk_id": "ornek_kutuphane_yonergesi.txt#4",
+        "section": "4. SÜRE UZATMA VE GECİKME",       # bölüm başlığı
+        "char_count": 424,
+    },
+}
+```
+
+## Raporlar
+
+Haftalık raporlar `docs/raporlar/` klasöründe. `.md` dosyaları kaynak, `.pdf` dosyaları teslim edilecek hâlidir.
+Ekran görüntülerini `docs/raporlar/gorseller/` klasörüne koyup `python scripts/rapor_olustur.py` çalıştırınca PDF'lere eklenir.
+
+## Teknolojiler
+
+Python, PyMuPDF, python-docx, LangChain, ChromaDB, Streamlit.
+Embedding modeli ve dil modeli (LLM) 3. ve 4. haftada seçilecek.

@@ -1,0 +1,26 @@
+﻿Doküman sayfası: 5   Toplam karakter: 5651
+
+Strateji    Boyut  Overlap |  Chunk  Ortalama  En kısa  En uzun
+------------------------------------------------------------------
+fixed         200       20 |     35       174       23      199
+fixed         500       50 |     14       433      126      498
+fixed        1000      100 |      8       742      270      999
+paragraph     200       20 |     41       144       29      198
+paragraph     500       50 |     20       285       58      498
+paragraph    1000      100 |     16       352      148      598
+
+==================================================================
+ÖRNEK: ornek_kutuphane_yonergesi.txt  (boyut=300, overlap=30)
+==================================================================
+
+--- fixed: 11 chunk ---
+  #1  (299 kr) bölüm=''                              "ÜNİVERSİTE KÜTÜPHANESİ KULLANIM YÖNERGESİ  1. AMAÇ VE KAPSAM Bu yönerg..."
+  #2  (296 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "KÜTÜPHANE KARTI Üniversitenin kayıtlı öğrencileri ve personeli kütüpha..."
+  #3  (292 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "bilgi masasına başvurarak kartın ödünç işlemlerine kapatılmasını istem..."
+  #4  (292 kr) bölüm='3. ÖDÜNÇ ALMA KURALLARI'       "en fazla 10, akademik personel en fazla 20 kitap ödünç alabilir. Ödünç..."
+
+--- paragraph: 14 chunk ---
+  #1  (255 kr) bölüm='1. AMAÇ VE KAPSAM'             "ÜNİVERSİTE KÜTÜPHANESİ KULLANIM YÖNERGESİ  1. AMAÇ VE KAPSAM Bu yönerg..."
+  #2  (298 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "2. ÜYELİK VE KÜTÜPHANE KARTI Üniversitenin kayıtlı öğrencileri ve pers..."
+  #3  (171 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "kütüphane bilgi masasına başvurarak kartın ödünç işlemlerine kapatılma..."
+  #4  (294 kr) bölüm='3. ÖDÜNÇ ALMA KURALLARI'       "3. ÖDÜNÇ ALMA KURALLARI Lisans öğrencileri aynı anda en fazla 5 kitap ..."

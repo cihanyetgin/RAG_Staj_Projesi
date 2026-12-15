@@ -17,6 +17,9 @@ python-docx              # Word (.docx) dosyalarını okumak için
 # --- Kullanıcı Arayüzü ---
 streamlit                # Web tabanlı arayüz oluşturmak için
 
+# --- Rapor üretimi (Markdown -> PDF) ---
+markdown                 # Rapor dosyalarını (.md) HTML'e çevirir, sonra PDF yapılır
+
 # --- Yardımcı ---
 python-dotenv            # .env dosyasından API key okumak için
 tiktoken                 # Token sayımı için (chunk boyutu hesaplama)
