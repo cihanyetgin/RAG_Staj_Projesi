@@ -23,6 +23,7 @@ import html
 import io
 import json
 import re
+import sys
 from pathlib import Path
 
 import markdown
@@ -126,6 +127,8 @@ def pdf_yap(md_yolu: Path, tarihler: dict) -> Path:
 def main() -> None:
     tarihler = tarihleri_oku()
     raporlar = sorted(RAPOR_KLASORU.glob("hafta*.md"))
+    if "--taslak" in sys.argv:  # taslak raporları da üret
+        raporlar += sorted((RAPOR_KLASORU / "taslak").glob("hafta*.md"))
     if not raporlar:
         raise SystemExit(f"Rapor bulunamadı: {RAPOR_KLASORU}")
     for yol in raporlar:

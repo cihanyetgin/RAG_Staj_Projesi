@@ -9,6 +9,7 @@ Bir modülü yazınca aşağıdaki YAZILDI kümesine ekleyip diyagramı yeniden 
 """
 
 import math
+import sys
 from pathlib import Path
 
 import pymupdf
@@ -20,6 +21,13 @@ FONT_KALIN = r"C:\Windows\Fonts\arialbd.ttf"
 
 # Yazılmış modüller (bir modül yazılınca buraya ekleyin)
 YAZILDI = {"document_loader.py", "text_cleaner.py", "chunker.py"}
+
+# "hafta3" parametresiyle çalıştırılırsa, staj 3. haftasındaki durumu çizer:
+# o zaman sadece document_loader.py yazılmıştı.
+HAFTA3 = "hafta3" in sys.argv
+if HAFTA3:
+    YAZILDI = {"document_loader.py"}
+    CIKTI = CIKTI.with_name("mimari_diyagrami_hafta3.png")
 
 YESIL = (0.80, 0.93, 0.80)
 GRI = (0.90, 0.90, 0.90)
@@ -71,7 +79,7 @@ def main() -> None:
     sayfa.insert_text((20, 32), "A) İNDEKSLEME  (bir kere yapılır)", fontname="arialbd", fontsize=17, color=MAVI)
     y1 = 48
     a1 = kutu(sayfa, x[0], y1, "Doküman", "PDF / Word / TXT", True)
-    a2 = kutu(sayfa, x[1], y1, "Okuma ve temizleme", "document_loader.py\ntext_cleaner.py", yazildi("document_loader.py"))
+    a2 = kutu(sayfa, x[1], y1, "Okuma ve temizleme", "document_loader.py" if HAFTA3 else "document_loader.py\ntext_cleaner.py", yazildi("document_loader.py"))
     a3 = kutu(sayfa, x[2], y1, "Parçalama", "chunker.py", yazildi("chunker.py"))
     a4 = kutu(sayfa, x[3], y1, "Vektöre çevirme", "embedder.py", yazildi("embedder.py"))
     a5 = kutu(sayfa, x[4], y1, "Vektör veritabanı", "ChromaDB", yazildi("chromadb"))

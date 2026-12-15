@@ -1,6 +1,7 @@
-# Hafta 1 - Ek 1: Araştırma Notu
+# Hafta 1 - Ek: Araştırma Notu (Taslak)
 
-**Öğrenci:** Cihan Yetgin
+**Öğrenci:** Cihan Yetgin<br/>
+**Tarih:** {{TARIH}}<br/>
 **Konu:** RAG ve temel kavramlar
 
 ## 1. Neden RAG'e ihtiyaç var?
@@ -57,18 +58,47 @@ Yani önce dokümanlardan soruyla ilgili parçaları buluruz, sonra modele "sade
 - Chunk çok **büyük** olursa içinde alakasız bilgi de olur, arama isabeti düşer.
 - Chunk çok **küçük** olursa cümleler yarıda kalır, anlam kaybolur.
 - **Overlap** bırakmak, sınırdaki bilginin kaybolmasını önler.
-- Başlangıç için 500-1000 karakter ve %10-20 overlap öneriliyor. Bunu kendi dokümanlarımızda deneyip ölçeceğim (Hafta 2).
+- Başlangıç için 500-1000 karakter ve %10-20 overlap öneriliyor. Bunu kendi dokümanlarımda deneyip ölçeceğim (plandaki 8. gün).
 
-## 5. Halüsinasyonu nasıl azaltacağım?
+## 5. Embedding ve arama nasıl çalışıyor? (küçük bir örnek)
 
-Bunları 4. haftada uygulayacağım:
+Embedding'i anlamak için çok basit bir örnek düşündüm. Gerçek modeller yüzlerce sayıdan oluşan diziler üretir. Ben anlaşılsın diye sadece **2 sayılı** dizi kullandım. **Buradaki sayılar anlatmak için uydurulmuştur**, gerçek bir modelden çıkmadı.
+
+| Cümle | Sayı dizisi |
+|---|---|
+| "Yıllık izin kaç gündür?" (soru) | [0.9, 0.1] |
+| "Çalışanlar yılda 14 gün izin kullanır." | [0.85, 0.15] |
+| "Kafeterya menüsü haftalık değişir." | [0.1, 0.9] |
+
+Soru ile izin cümlesinin sayı dizileri birbirine çok yakın. Kafeterya cümlesi ise çok uzak. Sistem soruya en yakın dizilere sahip cümleleri getirir. Bu yüzden "izin" cümlesi bulunur, "kafeterya" cümlesi bulunmaz. Kelimeler birebir aynı olmasa bile anlam benzerliğiyle bulabilmesi, bu yöntemin düz kelime aramasından farkı.
+
+**Top-k:** Soruya en yakın k tane parça getirilir. Örneğin k = 3 ise en yakın 3 parça alınır.
+
+## 6. Prompt nasıl olabilir? (fikir örneği)
+
+Dil modeline verilecek talimatı şöyle düşünüyorum. Bu sadece bir fikir, gerçek hâlini plandaki 16. günde yazıp deneyeceğim.
+
+```
+Sana verilen KAYNAKLAR dışında bilgi kullanma.
+Cevap kaynaklarda yoksa sadece "Bu bilgi dokümanda bulunamadı." yaz.
+Cevabın sonunda kullandığın kaynağı (dosya adı, sayfa) belirt.
+
+KAYNAKLAR:
+[1] ornek_sirket_politikasi.txt, sayfa 1: "... yıllık ücretli izin süreleri ..."
+
+SORU: Yıllık izin kaç gündür?
+```
+
+## 7. Halüsinasyonu nasıl azaltacağım?
+
+Bunları plandaki 16-19. günlerde uygulayacağım:
 
 1. Prompt'a açık kural yazmak: "Sadece verilen kaynaklara dayan. Cevap yoksa 'bu bilgi dokümanda bulunamadı' de."
 2. Benzerlik skoru çok düşükse modele hiç sormamak.
 3. Cevapta kaynağı her zaman göstermek.
 4. Test setine bilerek dokümanda olmayan sorular koymak.
 
-## 6. Henüz karar vermediğim konular
+## 8. Henüz karar vermediğim konular
 
-- **Embedding modeli:** Türkçe'yi iyi anlayan bir model seçmem lazım. 3. haftada birkaç modeli deneyip karşılaştıracağım.
-- **Dil modeli:** İnternetten API ile mi, bilgisayarda yerel mi çalışacak? 4. haftada karar vereceğim.
+- **Embedding modeli:** Türkçe'yi iyi anlayan bir model seçmem lazım. Plandaki 11. günde birkaç modeli deneyip karşılaştıracağım.
+- **Dil modeli:** İnternetten API ile mi, bilgisayarda yerel mi çalışacak? Plandaki 17. günde karar vereceğim.

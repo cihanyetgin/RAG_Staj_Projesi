@@ -4,12 +4,16 @@ PDF, Word ve TXT dokümanlarına soru sorup cevabı **kaynağıyla birlikte** (d
 
 ## Proje durumu
 
-| Hafta | Konu | Durum |
-|---|---|---|
-| 1 | RAG mantığı, araç seçimi, ortam kurulumu | Tamamlandı |
-| 2 | Doküman okuma, temizleme, chunking, metadata | Tamamlandı |
-| 3 | Embedding, ChromaDB, retriever | Sırada |
-| 4-6 | Cevap üretimi, arayüz, test ve rapor | Başlanmadı |
+Staj haftada 2 gün (Pazartesi, Salı) sürüyor. 30 günlük plan bu yüzden 15 staj haftasına yayılıyor. Aşağıdaki tabloda "plan günü" stajın 30 günlük planındaki sıra numarasıdır.
+
+| Staj haftası | Plan günleri | Konu | Durum |
+|---|---|---|---|
+| 1 | 1-2 | RAG mantığı, kavram araştırması | Tamamlandı, rapor hazır |
+| 2 | 3-4 | Araç seçimi, ortam kurulumu, Git | Tamamlandı, rapor hazır |
+| 3 | 5-6 | Mimari, doküman okuma | Tamamlandı, rapor hazır |
+| 4 | 7-8 | Temizleme, chunking | Kod yazıldı, rapor taslak |
+| 5 | 9-10 | Metadata, tek akış, testler | Kod yazıldı, rapor taslak |
+| 6+ | 11-30 | Embedding, ChromaDB, retriever, LLM, arayüz, test, rapor | Başlanmadı |
 
 ## Nasıl çalışıyor?
 
@@ -82,8 +86,8 @@ Her parça, kaynağını gösterebilmek için kimlik bilgisiyle birlikte tutulur
 
 ## Raporlar
 
-Haftalık raporlar `docs/raporlar/` klasöründe. `.md` dosyaları kaynak, `.pdf` dosyaları teslim edilecek hâlidir.
-Ekran görüntülerini `docs/raporlar/gorseller/` klasörüne koyup `python scripts/rapor_olustur.py` çalıştırınca PDF'lere eklenir.
+Haftalık raporlar `docs/raporlar/` klasöründe. `.md` dosyaları kaynak, `.pdf` dosyaları teslim edilecek hâlidir. Henüz gelmemiş haftaların taslakları `docs/raporlar/taslak/` klasöründe.
+Tarihler `tarihler.json` dosyasından okunur. Ekran görüntülerini `docs/raporlar/gorseller/` klasörüne koyup `python scripts/rapor_olustur.py` çalıştırınca PDF'lere eklenir.
 
 ## Teknolojiler
 
