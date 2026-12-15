@@ -114,7 +114,11 @@ def pdf_yap(md_yolu: Path, tarihler: dict) -> Path:
         sayfa.insert_font(fontname="arial", fontfile=str(FONT_KLASORU / "arial.ttf"))
         kutu = pymupdf.Rect(0, kagit.height - 40, kagit.width, kagit.height - 20)
         sayfa.insert_textbox(kutu, f"{numara} / {toplam}", fontname="arial", fontsize=9, align=1, color=(0.4, 0.4, 0.4))
-    belge.save(str(cikti))
+    try:
+        belge.subset_fonts()  # yazı tipinin sadece kullanılan harflerini tut (dosya boyutu çok düşer)
+    except Exception as hata:
+        print(f"[UYARI] Yazı tipi küçültülemedi, dosya büyük kalabilir: {hata}")
+    belge.save(str(cikti), garbage=4, deflate=True)
     belge.close()
     return cikti
 
