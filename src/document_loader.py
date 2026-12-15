@@ -24,6 +24,12 @@ def clean_text(text: str) -> str:
     """
     if not text:
         return ""
+
+    # PDF'lerde satır sonu tirelemesinden kalan görünmez "soft hyphen" (U+00AD)
+    # ve sıfır genişlikli boşluk karakterlerini sil
+    text = text.replace("\u00ad", "").replace("\u200b", "")
+    # Sayfa numarası gibi tek başına duran form-feed karakterini boşluğa çevir
+    text = text.replace("\x0c", "\n")
     
     # Çoklu yatay boşlukları tek boşluğa indir
     text = re.sub(r'[ \t]+', ' ', text)
