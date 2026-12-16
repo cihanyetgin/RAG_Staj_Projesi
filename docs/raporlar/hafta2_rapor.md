@@ -51,7 +51,7 @@ Embedding modelini ve dil modelini bilerek erteledim. Şimdi tahminle seçmek ye
 
 Bu kütüphaneler kendi bağımlılıklarıyla birlikte yaklaşık 100 paket kuruyor.
 
-[[EKRAN: hafta2_sanal_ortam.png | Terminalde sanal ortam açıkken "pip list" çıktısı]]
+[[EKRAN: hafta2_sanal_ortam.png | Terminalde sanal ortam açıkken ana kütüphanelerin "pip list" çıktısı]]
 
 **Git ve GitHub.** Git'i kurdum ve projeyi takibe aldım. `.gitignore` dosyası ile sanal ortam gibi büyük ve gereksiz dosyaları dışarıda bıraktım. GitHub'da `RAG_Staj_Projesi` adlı bir depo açtım ve ilk commit'i gönderdim.
 

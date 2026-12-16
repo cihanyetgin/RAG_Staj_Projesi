@@ -52,7 +52,7 @@ Elimde gerçek bir kurum dokümanı olmadığı için denemek üzere **4 örnek 
 Toplam okunan sayfa/bölüm sayısı: 5
 ```
 
-[[EKRAN: hafta3_loader_cikti.png | "python src/document_loader.py" komutunun çıktısı]]
+[[EKRAN: hafta3_loader_cikti.jpg | "python src/document_loader.py" komutunun çıktısı]]
 
 ### Nasıl çalışıyor?
 
