@@ -46,9 +46,9 @@ def main():
 
     # Aynı dosyada iki stratejinin farkını göster
     print("\n" + "=" * 66)
-    print("ÖRNEK: ornek_kutuphane_yonergesi.txt  (boyut=300, overlap=30)")
+    print("ÖRNEK: bilgi_edinme_hakki_kanunu_4982.txt  (boyut=300, overlap=30)")
     print("=" * 66)
-    secilen = [s for s in sayfalar if s["metadata"]["source"] == "ornek_kutuphane_yonergesi.txt"]
+    secilen = [s for s in sayfalar if s["metadata"]["source"] == "bilgi_edinme_hakki_kanunu_4982.txt"]
     for strateji in ("fixed", "paragraph"):
         chunks = chunk_documents(secilen, strateji, 300, 30)
         print(f"\n--- {strateji}: {len(chunks)} chunk ---")

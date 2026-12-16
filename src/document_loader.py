@@ -142,10 +142,16 @@ if __name__ == "__main__":
 
     loaded = load_directory(str(data_folder))
     print(f"\nToplam okunan sayfa/bölüm sayısı: {len(loaded)}\n")
+    print("Her dokümandan örnek metin (1. sayfa):")
 
-    for number, item in enumerate(loaded, 1):
+    shown = set()
+    for item in loaded:
         meta = item["metadata"]
+        if meta["source"] in shown:
+            continue
+        shown.add(meta["source"])
+        onizleme = " ".join(item["content"].split())[:130]
         print("=" * 60)
-        print(f"#{number}  {meta['source']}  (sayfa {meta['page']}, {meta['file_type']})")
-        print(f"  \"{item['content'][:150]}...\"")
+        print(f"[{meta['file_type']}]  {meta['source']}  (sayfa {meta['page']})")
+        print(f'  "{onizleme}..."')
     print("=" * 60)

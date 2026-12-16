@@ -78,7 +78,7 @@ class LoaderTests(unittest.TestCase):
             pdf = pymupdf.open()
             for i, govde in enumerate(["Alpha bolumu metni", "Beta bolumu metni", "Gamma bolumu metni", "Delta bolumu metni"], 1):
                 sayfa = pdf.new_page()
-                sayfa.insert_text((50, 30), "ACME Rapor Basligi")
+                sayfa.insert_text((50, 30), "Kurum Rapor Basligi")
                 sayfa.insert_text((50, 100), govde)
                 sayfa.insert_text((50, 800), f"Sayfa {i}")
             pdf.save(yol)
@@ -88,7 +88,7 @@ class LoaderTests(unittest.TestCase):
 
         self.assertEqual([d["metadata"]["page"] for d in sonuc], [1, 2, 3, 4])
         for d in sonuc:
-            self.assertNotIn("ACME", d["content"])
+            self.assertNotIn("Kurum Rapor", d["content"])
             self.assertNotIn("Sayfa", d["content"])
         self.assertEqual(sonuc[0]["content"], "Alpha bolumu metni")
 
@@ -103,12 +103,12 @@ class LoaderTests(unittest.TestCase):
         self.assertEqual(load_document("rapor.xyz"), [])
 
     def test_metadata_keys(self):
-        veri = Path(__file__).resolve().parent.parent / "data" / "ornek_sirket_politikasi.txt"
+        veri = Path(__file__).resolve().parent.parent / "data" / "bilgi_edinme_hakki_kanunu_4982.txt"
         d = load_document(str(veri))[0]
         self.assertEqual(
             set(d["metadata"]), {"source", "file_path", "page", "file_type"}
         )
-        self.assertEqual(d["metadata"]["source"], "ornek_sirket_politikasi.txt")
+        self.assertEqual(d["metadata"]["source"], "bilgi_edinme_hakki_kanunu_4982.txt")
 
 
 if __name__ == "__main__":

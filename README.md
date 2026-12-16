@@ -35,10 +35,10 @@ RAG_Staj_Projesi/
 │   ├── text_cleaner.py       Metni temizler (boşluk, sayfa no, tekrar eden başlık)
 │   ├── chunker.py            Metni parçalara böler, kaynak bilgisi (metadata) ekler
 │   └── main.py               Dokümanları okuyup parçalayan örnek akış
-├── data/                     Örnek dokümanlar
+├── data/                     Kurumsal ve akademik dokümanlar (PDF, DOCX, TXT)
 ├── tests/                    Otomatik testler
-├── scripts/                  Yardımcı araçlar (deney, rapor üretme)
-├── docs/raporlar/            Haftalık raporlar (.md ve .pdf)
+├── scripts/                  Deney betikleri (chunk boyutu deneyi)
+├── docs/raporlar/            Haftalık ilerleme raporları (PDF)
 └── requirements.txt          Gerekli kütüphaneler
 ```
 
@@ -63,7 +63,6 @@ pip install -r requirements.txt
 python src/main.py                              # dokümanları oku, parçala, özet göster
 python -m unittest discover -s tests -v         # testleri çalıştır (38 test)
 python scripts/chunk_denemesi.py                # chunk boyutu deneyi
-python scripts/rapor_olustur.py                 # raporları PDF'e çevir
 ```
 
 ## Chunk (parça) yapısı
@@ -72,24 +71,23 @@ Her parça, kaynağını gösterebilmek için kimlik bilgisiyle birlikte tutulur
 
 ```python
 {
-    "content": "Ödünç alınan kitabın süresi ... en fazla 2 kez uzatılabilir.",
+    "content": "Madde 11- Kurum ve kuruluşlar, başvuru üzerine istenen bilgi veya belgeye erişimi onbeş iş günü içinde sağlarlar...",
     "metadata": {
-        "source": "ornek_kutuphane_yonergesi.txt",   # dosya adı
-        "page": 1,                                    # sayfa
-        "chunk_index": 4,                             # dosyadaki sırası
-        "chunk_id": "ornek_kutuphane_yonergesi.txt#4",
-        "section": "4. SÜRE UZATMA VE GECİKME",       # bölüm başlığı
-        "char_count": 424,
+        "source": "bilgi_edinme_hakki_kanunu_4982.txt",   # dosya adı
+        "page": 1,                                         # sayfa
+        "chunk_index": 17,                                 # dosyadaki sırası
+        "chunk_id": "bilgi_edinme_hakki_kanunu_4982.txt#17",
+        "section": "ÜÇÜNCÜ BÖLÜM",                         # bölüm başlığı
+        "char_count": 492,
     },
 }
 ```
 
 ## Raporlar
 
-Haftalık raporlar `docs/raporlar/` klasöründe. `.md` dosyaları kaynak, `.pdf` dosyaları teslim edilecek hâlidir. Henüz gelmemiş haftaların taslakları `docs/raporlar/taslak/` klasöründe.
-Tarihler `tarihler.json` dosyasından okunur. Ekran görüntülerini `docs/raporlar/gorseller/` klasörüne koyup `python scripts/rapor_olustur.py` çalıştırınca PDF'lere eklenir.
+Haftalık ilerleme raporları `docs/raporlar/` klasöründe PDF olarak yer almaktadır.
 
 ## Teknolojiler
 
 Python, PyMuPDF, python-docx, LangChain, ChromaDB, Streamlit.
-Embedding modeli ve dil modeli (LLM) 3. ve 4. haftada seçilecek.
+Embedding modeli ve dil modeli (LLM) plandaki 11. ve 17. günlerde seçilecek.

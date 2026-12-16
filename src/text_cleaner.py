@@ -75,17 +75,18 @@ def _normalize(line: str) -> str:
 
 def remove_repeated_lines(
     pages: List[str],
-    edge_lines: int = 3,
+    edge_lines: int = 12,
     min_pages: int = 3,
     min_ratio: float = 0.6,
-    max_len: int = 100,
+    max_len: int = 140,
 ) -> List[str]:
     """
     Her sayfada tekrar eden başlık ve altlıkları (header/footer) siler.
 
     Mantık:
-      1. Her sayfanın ilk ve son `edge_lines` satırına bakılır
-         (başlık ve altlıklar sayfanın kenarlarında olur).
+      1. Her sayfanın ilk ve son kenar satırlarına bakılır (en fazla `edge_lines`
+         veya sayfa uzunluğunun üçte biri kadar; böylece kısa sayfalarda bile
+         ortadaki gövde metnine dokunulmaz).
       2. Bir satır sayfaların en az %60'ında (ve en az 3 sayfada) görünüyorsa
          "tekrar eden satır" sayılır.
       3. Bu satırlar sadece sayfa kenarlarındaysa silinir. Sayfanın ortasındaki
@@ -98,7 +99,8 @@ def remove_repeated_lines(
 
     def edge_indexes(lines: List[str]) -> set:
         filled = [i for i, line in enumerate(lines) if line.strip()]
-        return set(filled[:edge_lines] + filled[-edge_lines:])
+        n = min(edge_lines, max(1, len(filled) // 3))
+        return set(filled[:n] + filled[-n:])
 
     # 1) Hangi satır kaç sayfanın kenarında geçiyor?
     counts = Counter()

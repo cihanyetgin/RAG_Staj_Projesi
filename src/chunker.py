@@ -28,9 +28,11 @@ from document_loader import load_directory, load_document
 
 STRATEGIES = ("fixed", "paragraph")
 
-# Başlık örnekleri: "1. İZİNLER", "2.1. Alt Başlık", "Bölüm 3: Güvenilirlik"
+# Başlık örnekleri: "1. AMAÇ", "2.1. Alt Başlık", "Bölüm 3: Güvenilirlik", "BİRİNCİ BÖLÜM"
 _HEADING_PATTERN = re.compile(
-    r"^(?:\d+(?:\.\d+)*[.)]\s+\S.*|Bölüm\s+\d+\s*[:.\-]\s*\S.*)$",
+    r"^(?:\d+(?:\.\d+)*[.)]\s+\S.*"
+    r"|Bölüm\s+\d+\s*[:.\-]\s*\S.*"
+    r"|(?:BİRİNCİ|İKİNCİ|ÜÇÜNCÜ|DÖRDÜNCÜ|BEŞİNCİ|ALTINCI|YEDİNCİ|SEKİZİNCİ|DOKUZUNCU|ONUNCU|GEÇİCİ|SON)\s+BÖLÜM)$",
     re.IGNORECASE,
 )
 

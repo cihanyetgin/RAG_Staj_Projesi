@@ -173,19 +173,19 @@ class RealDataTests(unittest.TestCase):
                 self.assertIsInstance(deger, (str, int, float, bool))
 
     def test_sections_found_in_txt(self):
-        bolumler = {c["metadata"]["section"] for c in self.chunks if c["metadata"]["source"] == "ornek_sirket_politikasi.txt"}
-        self.assertIn("1. ÇALIŞMA SAATLERİ VE İZİNLER", bolumler)
-        self.assertIn("2. STAJ PROGRAMI ESASLARI", bolumler)
+        bolumler = {c["metadata"]["section"] for c in self.chunks if c["metadata"]["source"] == "bilgi_edinme_hakki_kanunu_4982.txt"}
+        self.assertIn("BİRİNCİ BÖLÜM", bolumler)
+        self.assertIn("İKİNCİ BÖLÜM", bolumler)
 
     def test_pdf_pages_kept(self):
-        sayfalar = {c["metadata"]["page"] for c in self.chunks if c["metadata"]["file_type"] == "pdf"}
-        self.assertEqual(sayfalar, {1, 2})
+        sayfalar = {c["metadata"]["page"] for c in self.chunks if c["metadata"]["source"] == "deu_muhendislik_staj_yonergesi.pdf"}
+        self.assertEqual(sayfalar, {1, 2, 3, 4, 5})
 
-    def test_leave_info_is_findable(self):
-        # "14 iş günü" bilgisi, izin bölümünün chunk'larından birinde olmalı
-        bulunan = [c for c in self.chunks if "14 iş günü" in c["content"]]
+    def test_law_deadline_is_findable(self):
+        # 4982 sayılı kanundaki "onbeş iş günü" cevap süresi parçaların birinde olmalı
+        bulunan = [c for c in self.chunks if "onbeş iş günü" in c["content"].lower()]
         self.assertTrue(bulunan)
-        self.assertEqual(bulunan[0]["metadata"]["source"], "ornek_sirket_politikasi.txt")
+        self.assertEqual(bulunan[0]["metadata"]["source"], "bilgi_edinme_hakki_kanunu_4982.txt")
 
 
 if __name__ == "__main__":

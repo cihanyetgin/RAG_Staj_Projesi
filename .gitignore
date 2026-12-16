@@ -19,3 +19,11 @@ chroma_db/
 # İşletim sistemi dosyaları
 Thumbs.db
 .DS_Store
+
+# Yerel rapor taslakları ve PDF oluşturma yardımcı araçları
+scripts/rapor_olustur.py
+scripts/mimari_diyagram_olustur.py
+docs/raporlar/tarihler.json
+docs/raporlar/taslak/
+docs/raporlar/*.md
+docs/raporlar/gorseller/

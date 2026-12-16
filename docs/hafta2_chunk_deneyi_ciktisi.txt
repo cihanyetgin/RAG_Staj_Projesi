@@ -1,26 +1,26 @@
-﻿Doküman sayfası: 5   Toplam karakter: 5651
+﻿Doküman sayfası: 15   Toplam karakter: 132083
 
 Strateji    Boyut  Overlap |  Chunk  Ortalama  En kısa  En uzun
 ------------------------------------------------------------------
-fixed         200       20 |     35       174       23      199
-fixed         500       50 |     14       433      126      498
-fixed        1000      100 |      8       742      270      999
-paragraph     200       20 |     41       144       29      198
-paragraph     500       50 |     20       285       58      498
-paragraph    1000      100 |     16       352      148      598
+fixed         200       20 |    737       193       49      199
+fixed         500       50 |    300       482       94      499
+fixed        1000      100 |    153       948       99     1000
+paragraph     200       20 |    923       147        8      200
+paragraph     500       50 |    363       370       14      500
+paragraph    1000      100 |    167       797       35     1000
 
 ==================================================================
-ÖRNEK: ornek_kutuphane_yonergesi.txt  (boyut=300, overlap=30)
+ÖRNEK: bilgi_edinme_hakki_kanunu_4982.txt  (boyut=300, overlap=30)
 ==================================================================
 
---- fixed: 11 chunk ---
-  #1  (299 kr) bölüm=''                              "ÜNİVERSİTE KÜTÜPHANESİ KULLANIM YÖNERGESİ  1. AMAÇ VE KAPSAM Bu yönerg..."
-  #2  (296 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "KÜTÜPHANE KARTI Üniversitenin kayıtlı öğrencileri ve personeli kütüpha..."
-  #3  (292 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "bilgi masasına başvurarak kartın ödünç işlemlerine kapatılmasını istem..."
-  #4  (292 kr) bölüm='3. ÖDÜNÇ ALMA KURALLARI'       "en fazla 10, akademik personel en fazla 20 kitap ödünç alabilir. Ödünç..."
+--- fixed: 65 chunk ---
+  #1  (293 kr) bölüm=''                              "BİLGİ EDİNME HAKKI KANUNU  Kanun Numarası : 4982  Kabul Tarihi : 9/10/..."
+  #2  (292 kr) bölüm='BİRİNCİ BÖLÜM'                 "şeffaf yönetimin gereği olan eşitlik, tarafsızlık ve açıklık ilkelerin..."
+  #3  (297 kr) bölüm='BİRİNCİ BÖLÜM'                 "faaliyetlerinde uygulanır.  1.11.1984 tarihli ve 3071 sayılı Dilekçe H..."
+  #4  (295 kr) bölüm='BİRİNCİ BÖLÜM'                 "Madde 3- Bu Kanunda geçen;  a) Kurum ve kuruluş: Bu Kanunun 2 nci madd..."
 
---- paragraph: 14 chunk ---
-  #1  (255 kr) bölüm='1. AMAÇ VE KAPSAM'             "ÜNİVERSİTE KÜTÜPHANESİ KULLANIM YÖNERGESİ  1. AMAÇ VE KAPSAM Bu yönerg..."
-  #2  (298 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "2. ÜYELİK VE KÜTÜPHANE KARTI Üniversitenin kayıtlı öğrencileri ve pers..."
-  #3  (171 kr) bölüm='2. ÜYELİK VE KÜTÜPHANE KARTI'  "kütüphane bilgi masasına başvurarak kartın ödünç işlemlerine kapatılma..."
-  #4  (294 kr) bölüm='3. ÖDÜNÇ ALMA KURALLARI'       "3. ÖDÜNÇ ALMA KURALLARI Lisans öğrencileri aynı anda en fazla 5 kitap ..."
+--- paragraph: 87 chunk ---
+  #1  (222 kr) bölüm='BİRİNCİ BÖLÜM'                 "BİLGİ EDİNME HAKKI KANUNU  Kanun Numarası : 4982  Kabul Tarihi : 9/10/..."
+  #2  (219 kr) bölüm='BİRİNCİ BÖLÜM'                 "Madde 1- Bu Kanunun amacı; demokratik ve şeffaf yönetimin gereği olan ..."
+  #3  (220 kr) bölüm='BİRİNCİ BÖLÜM'                 "Madde 2- Bu Kanun; kamu kurum ve kuruluşları ile kamu kurumu niteliğin..."
+  #4  (172 kr) bölüm='BİRİNCİ BÖLÜM'                 "(Ek fıkra: 12/7/2013-6495/33 md.; İptal fıkra: Anayasa Mahkemesi’nin 4..."
