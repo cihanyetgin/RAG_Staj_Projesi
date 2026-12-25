@@ -134,6 +134,17 @@ class ParagraphChunkTests(unittest.TestCase):
         self.assertEqual([c["metadata"]["chunk_index"] for c in chunks], [1, 2])
         self.assertEqual([c["metadata"]["page"] for c in chunks], [1, 2])
 
+    def test_section_carries_across_pages_of_same_file(self):
+        sayfalar = [
+            sayfa("3. POLİTİKA\nBirinci sayfa metni.", "sgk.pdf", 3),
+            sayfa("İkinci sayfa devam metni.", "sgk.pdf", 4),
+            sayfa("Başlıksız başka dosya.", "diger.pdf", 1),
+        ]
+        chunks = chunk_documents(sayfalar)
+        self.assertEqual(chunks[0]["metadata"]["section"], "3. POLİTİKA")
+        self.assertEqual(chunks[1]["metadata"]["section"], "3. POLİTİKA")
+        self.assertEqual(chunks[2]["metadata"]["section"], "")
+
 
 class StrategyTests(unittest.TestCase):
     def test_unknown_strategy_rejected(self):

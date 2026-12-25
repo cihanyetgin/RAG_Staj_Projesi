@@ -27,6 +27,7 @@ TOP_K = 5
 # Benzerlik skoru eşiği (multilingual-e5-small için 15. günde ölçüldü):
 # Konu dışı sorular <= 0.79, dokümandaki sorular >= 0.86 çıktı; ara eşik 0.82.
 MIN_BENZERLIK_ESIGI = 0.82
+MAX_SORU_UZUNLUGU = 1000  # Çok uzun / hatalı soru girişlerini engellemek için sınır
 
 # LLM varsayılanları (.env dosyasındaki anahtara göre otomatik seçilir)
 GEMINI_MODEL = "gemini-3.5-flash-lite"

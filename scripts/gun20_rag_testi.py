@@ -27,9 +27,10 @@ def main() -> None:
     # İstenirse komut satırından soru sayısı sınırlandırılabilir (örn: python scripts/gun20_rag_testi.py 24)
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else len(sorular)
     if limit < len(sorular):
-        var_q = [q for q in sorular if q["dokumanda_var"]][: max(1, limit - 6)]
-        yok_q = [q for q in sorular if not q["dokumanda_var"]]
-        sorular = var_q + yok_q
+        yok_q_tum = [q for q in sorular if not q["dokumanda_var"]]
+        yok_adet = min(len(yok_q_tum), 6 if limit >= 12 else max(1, limit // 3))
+        var_q = [q for q in sorular if q["dokumanda_var"]][: max(0, limit - yok_adet)]
+        sorular = var_q + yok_q_tum[:yok_adet]
 
     rag = RAGGenerator()
     print(f"LLM Modeli      : {rag.model_adi}")

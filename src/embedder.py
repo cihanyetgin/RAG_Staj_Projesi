@@ -27,7 +27,12 @@ class Embedder:
             raise ValueError(f"Bilinmeyen model: {model_adi!r}. Seçenekler: {list(config.MODEL_AYARLARI)}")
         self.model_adi = model_adi
         hf_adi, self.soru_oneki, self.parca_oneki = config.MODEL_AYARLARI[model_adi]
-        self.model = SentenceTransformer(hf_adi)
+        # Model yerel önbellekte varsa internete gitmeden anında yükle;
+        # yoksa (ilk kurulumda) Hugging Face'ten indir.
+        try:
+            self.model = SentenceTransformer(hf_adi, local_files_only=True)
+        except Exception:
+            self.model = SentenceTransformer(hf_adi)
 
     def embed_passages(self, metinler: List[str], batch_size: int = 16) -> List[List[float]]:
         """Doküman parçalarını vektöre çevirir."""

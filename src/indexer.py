@@ -75,7 +75,7 @@ def build_index(
     toplu = 64
     for i in range(0, len(chunks), toplu):
         parca = chunks[i : i + toplu]
-        koleksiyon.add(
+        koleksiyon.upsert(
             ids=[c["metadata"]["chunk_id"] for c in parca],
             documents=[c["content"] for c in parca],
             embeddings=vektorler[i : i + toplu],

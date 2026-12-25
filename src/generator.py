@@ -61,10 +61,19 @@ def _call_gemini(sistem: str, kullanici: str, api_key: str, model: str) -> str:
         raise RuntimeError(f"Gemini API hatası ({yanit.status_code}): {yanit.text[:300]}")
     veri = yanit.json()
     try:
-        parcalar = veri["candidates"][0]["content"]["parts"]
+        adaylar = veri.get("candidates") or []
+        if not adaylar or "content" not in adaylar[0]:
+            neden = adaylar[0].get("finishReason", "bilinmiyor") if adaylar else "boş yanıt"
+            raise RuntimeError(f"Gemini yanıt üretemedi (neden: {neden})")
+        parcalar = adaylar[0]["content"].get("parts", [])
         metinler = [p["text"] for p in parcalar if "text" in p and not p.get("thought")]
-        return "".join(metinler).strip()
-    except (KeyError, IndexError) as hata:
+        cevap = "".join(metinler).strip()
+        if not cevap:
+            raise RuntimeError("Gemini boş metin döndürdü.")
+        return cevap
+    except RuntimeError:
+        raise
+    except (KeyError, IndexError, TypeError) as hata:
         raise RuntimeError(f"Beklenmeyen Gemini yanıtı: {veri}") from hata
 
 
@@ -162,6 +171,7 @@ def _atif_yapilan_kaynaklar(cevap: str, sonuclar: List[Dict[str, Any]]) -> List[
     """
     Cevapta [1], [2] şeklinde atıf yapılan kaynakları ayıklar.
     Model numara yazmayı unutmuşsa (ama cevap ürettiyse) tüm getirilen parçaları döner.
+    Her parçanın orijinal sıra numarası (`rank`) korunur.
     """
     numaralar = []
     for eslesme in _ATIF_KALIBI.findall(cevap):
@@ -170,8 +180,8 @@ def _atif_yapilan_kaynaklar(cevap: str, sonuclar: List[Dict[str, Any]]) -> List[
             if 1 <= n <= len(sonuclar) and n not in numaralar:
                 numaralar.append(n)
     if numaralar:
-        return [sonuclar[n - 1] for n in numaralar]
-    return sonuclar
+        return [{**sonuclar[n - 1], "rank": n} for n in numaralar]
+    return [{**s, "rank": i} for i, s in enumerate(sonuclar, start=1)]
 
 
 class RAGGenerator:
@@ -198,6 +208,9 @@ class RAGGenerator:
         """Soruyu yanıtlar; cevap, kaynak listesi ve getirilen tüm parçaları döndürür."""
         if not soru or not soru.strip():
             raise ValueError("Soru boş olamaz")
+        soru = soru.strip()
+        if len(soru) > config.MAX_SORU_UZUNLUGU:
+            raise ValueError(f"Soru çok uzun (en fazla {config.MAX_SORU_UZUNLUGU} karakter olabilir)")
 
         k = top_k or self.top_k
         sonuclar = self.retriever.search(soru, top_k=k)

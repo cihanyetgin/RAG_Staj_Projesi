@@ -109,6 +109,11 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rag.answer("   ")
 
+    def test_too_long_question_rejected(self):
+        rag = RAGGenerator(retriever=FakeRetriever([]), llm_fn=lambda s, k: "x")
+        with self.assertRaises(ValueError):
+            rag.answer("a" * 1001)
+
 
 if __name__ == "__main__":
     unittest.main()

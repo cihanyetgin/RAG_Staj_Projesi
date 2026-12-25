@@ -17,7 +17,6 @@ from pathlib import Path
 PROJE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJE / "src"))
 
-import config
 from retriever import Retriever
 from text_cleaner import normalize_for_match
 

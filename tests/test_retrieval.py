@@ -68,6 +68,9 @@ class IndexerAndRetrieverTests(unittest.TestCase):
             embedder = FakeEmbedder()
             adet = build_index(data_klasoru=veri, chroma_klasoru=db, embedder=embedder, verbose=False)
             self.assertEqual(adet, 3)
+            # reset=False ile tekrar çalıştırmak DuplicateIDError vermemeli (upsert)
+            adet2 = build_index(data_klasoru=veri, chroma_klasoru=db, embedder=embedder, reset=False, verbose=False)
+            self.assertEqual(adet2, 3)
 
             retriever = Retriever(chroma_klasoru=db, embedder=embedder)
             sonuclar = retriever.search("Geç iade edilen kitap cezası nedir?", top_k=3)

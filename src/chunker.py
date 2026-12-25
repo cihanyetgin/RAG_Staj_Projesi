@@ -252,10 +252,16 @@ def chunk_documents(
     """
     chunks: List[Dict[str, Any]] = []
     counters: Dict[str, int] = {}
+    last_sections: Dict[str, str] = {}  # çok sayfalı PDF'lerde bölüm başlığı sonraki sayfaya taşınır
 
     for page in pages:
         source = page["metadata"]["source"]
         for section, piece in split_into_chunks(page["content"], strategy, chunk_size, overlap):
+            if section:
+                last_sections[source] = section
+            else:
+                section = last_sections.get(source, "")
+
             counters[source] = counters.get(source, 0) + 1
             index = counters[source]
 
