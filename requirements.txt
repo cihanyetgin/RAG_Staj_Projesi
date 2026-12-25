@@ -22,4 +22,5 @@ streamlit                # Web tabanlı arayüz oluşturmak için
 
 # --- Yardımcı ---
 python-dotenv            # .env dosyasından API key okumak için
+requests                 # LLM API istekleri için (Gemini / Groq / Ollama)
 tiktoken                 # Token sayımı için (chunk boyutu hesaplama)

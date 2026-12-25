@@ -44,7 +44,7 @@ RAG_Staj_Projesi/
 │   ├── generator.py          LLM ile kaynaklı cevap üretimi ve halüsinasyon koruması
 │   └── main.py               Komut satırı soru-cevap akışı
 ├── data/                     Kurumsal ve akademik dokümanlar (5 gerçek doküman)
-├── tests/                    Otomatik testler (48 test) ve 36 soruluk test seti
+├── tests/                    Otomatik testler (49 test) ve 36 soruluk test seti
 ├── scripts/                  Deney ve değerlendirme betikleri (gün 8, 11, 15, 20)
 ├── docs/raporlar/            Haftalık ilerleme raporları (PDF)
 ├── .env.example              LLM API anahtarı şablonu
@@ -72,7 +72,7 @@ pip install -r requirements.txt
 python src/indexer.py                                        # 1. dokümanları ChromaDB'ye indeksle
 python src/retriever.py "Staj yeri bulma sorumluluğu kime?"  # 2. sadece arama (retrieval) dene
 python src/main.py "Bilgi edinme başvurusu kaç iş günü?"     # 3. kaynaklı soru-cevap (LLM ile)
-python -m unittest discover -s tests -v                      # tüm birim testleri (48 test)
+python -m unittest discover -s tests -v                      # tüm birim testleri (49 test)
 python scripts/gun11_embedding_karsilastirma.py              # embedding modeli karşılaştırması
 python scripts/gun15_retrieval_testi.py                      # 30+6 soruluk retrieval testi
 python scripts/gun20_rag_testi.py                            # 30+6 soruluk uçtan uca RAG testi

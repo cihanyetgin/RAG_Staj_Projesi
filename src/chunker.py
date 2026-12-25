@@ -279,7 +279,7 @@ def load_and_chunk(
 ) -> List[Dict[str, Any]]:
     """
     Tek komutla: dosya (veya klasör) oku -> temizle -> chunk'la -> metadata ekle.
-    Hafta 3'te embedding aşamasına doğrudan bu çıktı verilecek.
+    indexer.py indeksleme aşamasında doğrudan bu çıktıyı kullanır.
     """
     target = Path(path)
     if target.is_dir():

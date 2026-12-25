@@ -45,9 +45,13 @@ class Retriever:
         if not soru or not soru.strip():
             raise ValueError("Soru boş olamaz")
 
+        toplam = self.koleksiyon.count()
+        if toplam == 0:
+            return []
+
         sonuc = self.koleksiyon.query(
             query_embeddings=[self.embedder.embed_query(soru)],
-            n_results=top_k,
+            n_results=min(top_k, toplam),
             include=["documents", "metadatas", "distances"],
         )
         cikti = []

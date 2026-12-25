@@ -10,7 +10,6 @@ Tek komutla çalıştırma:   python src/indexer.py
 
 import time
 from pathlib import Path
-from typing import Optional
 
 import chromadb
 from chromadb.config import Settings

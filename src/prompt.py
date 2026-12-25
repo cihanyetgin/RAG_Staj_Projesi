@@ -49,11 +49,15 @@ def build_user_prompt(soru: str, sonuclar: List[Dict[str, Any]]) -> str:
 
 
 def format_sources(sonuclar: List[Dict[str, Any]]) -> str:
-    """Cevabın altında kullanıcıya gösterilecek okunaklı kaynak listesi."""
+    """Cevabın altında kullanıcıya gösterilecek okunaklı kaynak listesi.
+    Cevap metnindeki [4] gibi atıfların kaynak listesiyle birebir tutması için
+    her parçanın orijinal sırası (`rank`) korunur.
+    """
     satirlar = []
     for i, s in enumerate(sonuclar, start=1):
+        no = s.get("rank", i)
         m = s["metadata"]
-        parcalar = [f"[{i}] {m['source']}", f"Sayfa {m['page']}", f"Chunk {m['chunk_index']}"]
+        parcalar = [f"[{no}] {m['source']}", f"Sayfa {m['page']}", f"Chunk {m['chunk_index']}"]
         if m.get("section"):
             parcalar.append(f"Bölüm: {m['section']}")
         if "score" in s:

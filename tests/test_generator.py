@@ -91,8 +91,18 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(len(sonuc["kaynaklar"]), 1)
         self.assertEqual(sonuc["kaynaklar"][0]["metadata"]["source"], "b.pdf")
         cikti = format_answer_output(sonuc)
-        self.assertIn("b.pdf", cikti)
+        self.assertIn("[2] b.pdf", cikti)  # cevaptaki [2] ile kaynak numarası tutmalı
         self.assertIn("Sayfa 4", cikti)
+
+    def test_cited_valid_answer_with_belirtilmemistir_not_discarded(self):
+        rag = RAGGenerator(
+            retriever=FakeRetriever([_parca(1, 0.91, "Sigorta üniversitece ödenir.")]),
+            llm_fn=lambda s, k: "Ücret belirtilmemiştir ancak sigorta üniversite tarafından ödenir [1].",
+            min_skor=0.82,
+        )
+        sonuc = rag.answer("Sigorta ve ücret?")
+        self.assertTrue(sonuc["bulundu"])
+        self.assertIn("sigorta", sonuc["cevap"])
 
     def test_empty_question_rejected(self):
         rag = RAGGenerator(retriever=FakeRetriever([]), llm_fn=lambda s, k: "x")

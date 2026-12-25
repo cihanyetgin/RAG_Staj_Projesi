@@ -79,9 +79,10 @@ def remove_page_numbers(text: str) -> str:
 
 
 def _normalize(line: str) -> str:
-    """Satırları karşılaştırmak için: küçük harf yap, rakamları '#' yap.
+    """Satırları karşılaştırmak için: Türkçe küçük harf yap, rakamları '#' yap.
     Böylece 'Sayfa 1' ve 'Sayfa 2' aynı satır sayılır."""
-    return re.sub(r"\d+", "#", line.strip().lower())
+    kucuk = line.strip().replace("İ", "i").replace("I", "ı").lower()
+    return re.sub(r"\d+", "#", kucuk)
 
 
 def remove_repeated_lines(

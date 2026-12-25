@@ -92,6 +92,9 @@ class IndexerAndRetrieverTests(unittest.TestCase):
 
             with self.assertRaises(ValueError):
                 retriever.search("   ")
+            # top_k (5) koleksiyondaki chunk sayısından (1) büyük olsa bile hata vermemeli
+            tek = retriever.search("bilgi kanunu", top_k=5)
+            self.assertEqual(len(tek), 1)
             _kapat(db)
 
     def test_missing_collection_gives_clear_error(self):
