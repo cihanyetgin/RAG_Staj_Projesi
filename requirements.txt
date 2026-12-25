@@ -7,6 +7,9 @@ langchain                # RAG boru hattını kurmak için ana framework
 langchain-community      # Topluluk entegrasyonları (ChromaDB, dosya yükleyiciler)
 langchain-core           # LangChain çekirdek bileşenleri
 
+# --- Embedding ---
+sentence-transformers    # Türkçe / çok dilli embedding modelleri için
+
 # --- Vektör Veritabanı ---
 chromadb                 # Vektörleri saklayan veritabanı
 

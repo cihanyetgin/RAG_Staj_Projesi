@@ -13,6 +13,8 @@ from typing import Any, Dict, List
 
 import docx    # Word (.docx) okumak için (python-docx kütüphanesi)
 import pymupdf  # PDF okumak için (PyMuPDF kütüphanesi)
+from docx.table import Table
+from docx.text.paragraph import Paragraph
 
 from text_cleaner import clean_text, remove_page_numbers, remove_repeated_lines
 
@@ -56,10 +58,37 @@ def load_pdf(file_path: str) -> List[Dict[str, Any]]:
     return documents
 
 
+def _table_to_text(table) -> str:
+    """
+    Word tablosunu satır satır metne çevirir. Hücreler " | " ile ayrılır.
+    Birleştirilmiş hücreler python-docx'te aynı hücre birden fazla sütunda
+    görünür. Bunları bir kez yazarız. Ama yan yana duran iki ayrı hücrenin
+    metni aynıysa (örn. "10 | 10") ikisi de yazılır.
+    """
+    lines = []
+    for row in table.rows:
+        cells = []
+        previous = None
+        for cell in row.cells:
+            if previous is not None and cell._tc is previous:
+                continue  # aynı (birleştirilmiş) hücre
+            previous = cell._tc
+            text = " ".join(cell.text.split())
+            if text:
+                cells.append(text)
+        if cells:
+            lines.append(" | ".join(cells))
+    return "\n".join(lines)
+
+
 def load_docx(file_path: str) -> List[Dict[str, Any]]:
     """
-    Word dosyasındaki paragrafları okur. Word'de sayfa sınırı dosyada kayıtlı
-    olmadığı için tüm doküman "sayfa 1" olarak kaydedilir.
+    Word dosyasındaki paragrafları ve tabloları dosyadaki sırasıyla okur.
+    Word'de sayfa sınırı dosyada kayıtlı olmadığı için tüm doküman
+    "sayfa 1" olarak kaydedilir.
+
+    Tabloları da okumak önemli: Yönetmeliklerde süreler, limitler ve cezalar
+    çoğu zaman tablolarda yazılıdır.
     """
     path = Path(file_path)
     try:
@@ -68,8 +97,18 @@ def load_docx(file_path: str) -> List[Dict[str, Any]]:
         print(f"[HATA] Word dosyası okunurken sorun oluştu ({path.name}): {e}")
         return []
 
-    paragraphs = [p.text for p in document.paragraphs if p.text.strip()]
-    text = clean_text("\n\n".join(paragraphs))
+    blocks = []
+    for child in document.element.body.iterchildren():
+        if child.tag.endswith("}p"):
+            text = Paragraph(child, document).text
+        elif child.tag.endswith("}tbl"):
+            text = _table_to_text(Table(child, document))
+        else:
+            continue
+        if text.strip():
+            blocks.append(text)
+
+    text = clean_text("\n\n".join(blocks))
     return [_make_document(text, path, 1, "docx")] if text else []
 
 

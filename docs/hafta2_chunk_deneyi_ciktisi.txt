@@ -1,13 +1,13 @@
-﻿Doküman sayfası: 15   Toplam karakter: 132083
+﻿Doküman sayfası: 15   Toplam karakter: 143791
 
 Strateji    Boyut  Overlap |  Chunk  Ortalama  En kısa  En uzun
 ------------------------------------------------------------------
-fixed         200       20 |    737       193       49      199
-fixed         500       50 |    300       482       94      499
-fixed        1000      100 |    153       948       99     1000
-paragraph     200       20 |    923       147        8      200
-paragraph     500       50 |    363       370       14      500
-paragraph    1000      100 |    167       797       35     1000
+fixed         200       20 |    808       192       34      199
+fixed         500       50 |    326       483       94      499
+fixed        1000      100 |    166       951       99     1000
+paragraph     200       20 |   1000       148        8      200
+paragraph     500       50 |    396       370       14      500
+paragraph    1000      100 |    184       790       25     1000
 
 ==================================================================
 ÖRNEK: bilgi_edinme_hakki_kanunu_4982.txt  (boyut=300, overlap=30)

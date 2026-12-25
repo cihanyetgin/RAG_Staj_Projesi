@@ -58,6 +58,17 @@ def clean_text(text: str) -> str:
     return text.strip()
 
 
+def normalize_for_match(text: str) -> str:
+    """
+    Metinleri karşılaştırmak için sadeleştirir: Türkçe'ye uygun küçük harf
+    (İ→i, I→ı), tek tip kesme işareti ve tek boşluk. Test sorularındaki
+    "anahtar ifade"nin chunk içinde geçip geçmediğini kontrol etmek için kullanılır.
+    """
+    text = text.replace("İ", "i").replace("I", "ı").lower()
+    text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return " ".join(text.split())
+
+
 def remove_page_numbers(text: str) -> str:
     """
     Sadece sayfa numarasından oluşan satırları siler.

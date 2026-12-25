@@ -1,0 +1,67 @@
+﻿Model: multilingual-e5-small   Toplam chunk: 396
+
+ ID Zorluk  Sıra Top1 Skor Kaynak Doğru?  Soru
+-----------------------------------------------------------------------------------------------
+S 1 kolay      1     0.919 EVET           Fakülte dışında yaptırılan stajların toplam süresi en a
+S 2 kolay      1     0.901 EVET           Staj yeri bulma sorumluluğu kime aittir?
+S 3 orta       2     0.924 EVET           Staj defteri ne zamana kadar Bölüm Staj Komisyonu'na te
+S 4 kolay      1     0.903 EVET           Staj programlarında bir hafta kaç iş günü olarak kabul 
+S 5 orta       1     0.885 EVET           Resmi ve dini bayram tatilleri staj süresinde iş günü s
+S 6 orta       1     0.926 EVET           Bölüm Staj Komisyonu en az kaç üyeden oluşur?
+S 7 zor        1     0.916 EVET           Onaylı staj başvuru formu, staj başlama tarihinden en a
+S 8 orta       1     0.898 EVET           Stajda devamsızlık yapan öğrencinin staj süresine ne ol
+S 9 orta       1     0.925 EVET           Staj defterinde düzeltme istenen öğrencinin düzeltmeyi 
+S10 kolay      1     0.904 EVET           SGK Bilgi Teknolojileri Genel Müdürlüğü hangi bilgi güv
+S11 orta       1     0.896 EVET           Bilgi güvenliği hangi üç temel unsurdan oluşur?
+S12 orta       1     0.901 EVET           Sistemlere erişim için kullanılan şifreler hangi politi
+S13 orta       1     0.864 EVET           Ağa uzaktan erişim yetkisi verilen kişilerin uyması ger
+S14 orta       1     0.889 EVET           Bilgi güvenliği politikasının amacı nedir?
+S15 kolay      1     0.895 EVET           Bilgi edinme başvurusuna kaç iş günü içinde erişim sağl
+S16 orta       1     0.937 EVET           Bilgi edinme başvurusu reddedilen kişi kaç gün içinde K
+S17 zor        1     0.900 EVET           Bilgi Edinme Değerlendirme Kurulu itiraz üzerine kaç iş
+S18 zor        1     0.907 EVET           Kamu yararı gerektiğinde kişisel bilgilerin açıklanabil
+S19 orta       1     0.894 EVET           Devlet sırrı niteliğindeki gizlilik dereceli belgeler b
+S20 orta       3     0.895 EVET           Derslere devam zorunluluğunda hangi oranda devamsızlık 
+S21 orta       1     0.910 EVET           Yarıyıl içi değerlendirmelerin başarı notuna katkısı yü
+S22 kolay      1     0.900 EVET           Bir yarıyıl kaç AKTS kredisine eşittir?
+S23 orta       1     0.912 EVET           Mezun olmak için gereken genel ağırlıklı not ortalaması
+S24 orta       1     0.916 EVET           Öğrenci toplamda en fazla kaç yarıyıl kaydını dondurabi
+S25 zor        1     0.912 EVET           Mazeret sınavı için mazeret belgesi kaç iş günü içinde 
+S26 zor        4     0.880 EVET           İTÜ'de lisans öğrencisi bir kitabı kaç gün süreyle ödün
+S27 zor        1     0.903 EVET           İTÜ kütüphanesinde zamanında iade edilmeyen yayınlar iç
+S28 orta       1     0.940 EVET           İTÜ kütüphane kurallarına uymayanların üyeliği ne kadar
+S29 zor        4     0.894 EVET           İTÜ'de lisans öğrencisi aynı anda toplam kaç yayın ödün
+S30 kolay      1     0.922 EVET           İTÜ kütüphanelerinde giriş ve ödünç verme işlemi hangi 
+
+===============================================================================================
+RETRIEVAL BAŞARI ÖZETİ (30 cevaplanabilir soru)
+  Hit@1 : 26/30  (%86.7)
+  Hit@3 : 28/30  (%93.3)
+  Hit@5 : 30/30  (%100.0)
+  MRR   : 0.911
+  Top-1 skor aralığı (dokümanda var): min=0.864, ort=0.906, max=0.940
+
+===============================================================================================
+DOKÜMANDA OLMAYAN SORULARIN EN YÜKSEK BENZERLİK SKORLARI (6 soru)
+  S31  top1_skor=0.911  getirilen=deu_muhendislik_staj_yonergesi.pdf    Dokuz Eylül Üniversitesi'nde staj yapan öğrenciye maaş ödenir mi?
+  S32  top1_skor=0.893  getirilen=sgk_bilgi_guvenligi_politikasi.pdf    SGK'da bilgi güvenliği ihlali yapan personele kaç TL para cezası uygulanır?
+  S33  top1_skor=0.848  getirilen=idu_egitim_ogretim_yonetmeligi.docx   İzmir Demokrasi Üniversitesi'nin yemekhanesinde öğle yemeği kaç TL'dir?
+  S34  top1_skor=0.868  getirilen=itu_kutuphane_yararlanma.docx         İTÜ kütüphanesi hafta sonları saat kaça kadar açıktır?
+  S35  top1_skor=0.788  getirilen=bilgi_edinme_hakki_kanunu_4982.txt    Türkiye'nin başkenti neresidir?
+  S36  top1_skor=0.787  getirilen=itu_kutuphane_yararlanma.docx         Python programlama dilini kim geliştirmiştir?
+  Top-1 skor aralığı (dokümanda yok): min=0.787, ort=0.849, max=0.911
+
+===============================================================================================
+İLK 3'TE BULUNAMAYAN SORULARIN ANALİZİ (2 soru)
+
+  S26 (bulunan sıra=4): İTÜ'de lisans öğrencisi bir kitabı kaç gün süreyle ödünç alabilir?
+    Beklenen kaynak : itu_kutuphane_yararlanma.docx  |  anahtar: 'Lisans | 15 gün'
+    [1] skor=0.880 itu_kutuphane_yararlanma.docx (s.1, c.88): • 15 yardımcı ders yayını belirlenebilir. 3.7.4 Rezerv yayınlar koleksiyonu ödünç verme kuralları Rezerv Kolek...
+    [2] skor=0.879 itu_kutuphane_yararlanma.docx (s.1, c.33): Ödünç Verme Hizmeti’nden yararlanılırken, İTÜ kimlik kartı kullanılmak zorundadır. Üzerinde gecikmiş yayın ve ...
+    [3] skor=0.877 itu_kutuphane_yararlanma.docx (s.1, c.144): Ödünç Verme ; Madde 5 - Ödünç verme kuralları Daire Başkanlığı tarafından belirlenir. İTÜ Öğretim elemanları, ...
+
+  S29 (bulunan sıra=4): İTÜ'de lisans öğrencisi aynı anda toplam kaç yayın ödünç alabilir?
+    Beklenen kaynak : itu_kutuphane_yararlanma.docx  |  anahtar: 'Lisans Öğrencisi | 10'
+    [1] skor=0.894 itu_kutuphane_yararlanma.docx (s.1, c.144): Ödünç Verme ; Madde 5 - Ödünç verme kuralları Daire Başkanlığı tarafından belirlenir. İTÜ Öğretim elemanları, ...
+    [2] skor=0.885 itu_kutuphane_yararlanma.docx (s.1, c.48): İade tarihinden itibaren ilk üç gün içinde iade edilen yayınlara para cezası uygulanmaz. Gecikme Notlarına rağ...
+    [3] skor=0.879 itu_kutuphane_yararlanma.docx (s.1, c.39): *Daire Başkanlığı çok kullanılan yayınların ödünç verme süresini değiştirebilir. 3.2.4 Süre Uzatma Ödünç alına...

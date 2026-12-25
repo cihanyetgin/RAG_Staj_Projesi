@@ -1,36 +1,39 @@
 """
-Ana çalıştırma dosyası.
+Ana çalıştırma dosyası (komut satırı arayüzü).
 
-Şu an yaptığı iş: data/ klasöründeki dokümanları okur, chunk'lara böler ve
-özet gösterir. İleride buraya embedding, arama ve cevap üretme adımları eklenecek.
-
-Çalıştırma:  python src/main.py
-
-(Bu dosyanın ilk hâli, "annual leave" kelimesini arayan basit bir
-prototipti. Git geçmişinde duruyor.)
+Kullanım:
+    python src/main.py --index              Dokümanları okuyup ChromaDB'ye indeksler
+    python src/main.py "Sorunuz burada"     Tek bir soruyu kaynak göstererek yanıtlar
+    python src/main.py                      Etkileşimli soru-cevap modunu açar
 """
 
-from collections import Counter
-from pathlib import Path
+import sys
 
-from chunker import load_and_chunk
-
-DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
+from generator import RAGGenerator, format_answer_output
+from indexer import build_index
 
 
 def main() -> None:
-    chunks = load_and_chunk(str(DATA_FOLDER), strategy="paragraph", chunk_size=500, overlap=50)
+    if "--index" in sys.argv:
+        build_index()
+        return
 
-    per_file = Counter(chunk["metadata"]["source"] for chunk in chunks)
-    print(f"Toplam {len(chunks)} chunk üretildi:\n")
-    for name, count in per_file.items():
-        print(f"  {name}: {count} chunk")
+    rag = RAGGenerator()
 
-    print("\nÖrnek chunk:")
-    sample = chunks[0]
-    print(f"  Kaynak : {sample['metadata']['source']} (sayfa {sample['metadata']['page']})")
-    print(f"  Bölüm  : {sample['metadata']['section'] or '-'}")
-    print(f"  Metin  : {sample['content'][:120]!r}")
+    if len(sys.argv) > 1:
+        soru = " ".join(sys.argv[1:])
+        print(format_answer_output(rag.answer(soru)))
+        return
+
+    print(f"RAG Soru-Cevap Sistemi hazır (LLM: {rag.model_adi}, Embedding: {rag.retriever.embedder.model_adi})")
+    print("Çıkmak için 'q' yazın.\n")
+    while True:
+        soru = input("Soru: ").strip()
+        if not soru or soru.lower() in {"q", "cikis", "çıkış", "exit"}:
+            break
+        print()
+        print(format_answer_output(rag.answer(soru)))
+        print("\n" + "-" * 60 + "\n")
 
 
 if __name__ == "__main__":

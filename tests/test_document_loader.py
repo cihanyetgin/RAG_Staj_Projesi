@@ -92,6 +92,27 @@ class LoaderTests(unittest.TestCase):
             self.assertNotIn("Sayfa", d["content"])
         self.assertEqual(sonuc[0]["content"], "Alpha bolumu metni")
 
+    def test_docx_tables_are_read_in_order(self):
+        import docx
+
+        with tempfile.TemporaryDirectory() as klasor:
+            yol = Path(klasor) / "tablolu.docx"
+            belge = docx.Document()
+            belge.add_paragraph("Önce paragraf")
+            tablo = belge.add_table(rows=2, cols=2)
+            tablo.cell(0, 0).text = "Kullanıcı"
+            tablo.cell(0, 1).text = "Süre"
+            tablo.cell(1, 0).text = "Lisans"
+            tablo.cell(1, 1).text = "15 gün"
+            belge.add_paragraph("Sonra paragraf")
+            belge.save(yol)
+
+            icerik = load_document(str(yol))[0]["content"]
+
+        self.assertIn("Lisans | 15 gün", icerik)
+        self.assertLess(icerik.index("Önce paragraf"), icerik.index("Lisans | 15 gün"))
+        self.assertLess(icerik.index("Lisans | 15 gün"), icerik.index("Sonra paragraf"))
+
     def test_txt_cp1254_fallback(self):
         with tempfile.TemporaryDirectory() as klasor:
             yol = Path(klasor) / "eski.txt"
