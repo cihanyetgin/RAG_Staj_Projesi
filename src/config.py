@@ -29,7 +29,7 @@ TOP_K = 5
 MIN_BENZERLIK_ESIGI = 0.82
 
 # LLM varsayılanları (.env dosyasındaki anahtara göre otomatik seçilir)
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 GROQ_MODEL = "llama-3.3-70b-versatile"
 OLLAMA_MODEL = "qwen2.5:3b"
 OLLAMA_URL = "http://localhost:11434"

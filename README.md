@@ -14,7 +14,7 @@ Staj haftada 2 gün (Pazartesi, Salı) sürüyor. 30 günlük plan bu yüzden 15
 | 4 | 7-8 | Temizleme, chunking | Tamamlandı |
 | 5 | 9-10 | Metadata, tek akış, testler | Tamamlandı |
 | 6-8 | 11-15 | Embedding seçimi, ChromaDB indeksleme, retriever, retrieval testi | Tamamlandı |
-| 8-10 | 16-20 | Prompt, LLM entegrasyonu, kaynak gösterimi, halüsinasyon testi | Kod ve testler hazır (LLM bağlantısı bekleniyor) |
+| 8-10 | 16-20 | Prompt, LLM entegrasyonu, kaynak gösterimi, halüsinasyon ve uçtan uca test | Tamamlandı (30/30 kaynak, 6/6 red) |
 | 11-15 | 21-30 | Streamlit arayüzü, 30 soruluk değerlendirme, teknik rapor, demo | Sırada |
 
 ## Nasıl çalışıyor?

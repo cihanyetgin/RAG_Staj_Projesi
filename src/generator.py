@@ -25,6 +25,7 @@ Komut satırından deneme:
 import os
 import re
 import sys
+import time
 from typing import Any, Callable, Dict, List, Optional
 
 import requests
@@ -41,17 +42,28 @@ _ATIF_KALIBI = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
 def _call_gemini(sistem: str, kullanici: str, api_key: str, model: str) -> str:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    basliklar = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     govde = {
         "system_instruction": {"parts": [{"text": sistem}]},
         "contents": [{"role": "user", "parts": [{"text": kullanici}]}],
-        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 512},
+        "generationConfig": {
+            "temperature": 0.1,
+            "maxOutputTokens": 2048,
+        },
     }
-    yanit = requests.post(url, params={"key": api_key}, json=govde, timeout=60)
+    for deneme in range(3):
+        yanit = requests.post(url, headers=basliklar, json=govde, timeout=60)
+        if yanit.status_code == 429 and deneme < 2:
+            time.sleep(15 * (deneme + 1))  # ücretsiz API hız sınırına takılırsa bekle
+            continue
+        break
     if yanit.status_code != 200:
         raise RuntimeError(f"Gemini API hatası ({yanit.status_code}): {yanit.text[:300]}")
     veri = yanit.json()
     try:
-        return veri["candidates"][0]["content"]["parts"][0]["text"].strip()
+        parcalar = veri["candidates"][0]["content"]["parts"]
+        metinler = [p["text"] for p in parcalar if "text" in p and not p.get("thought")]
+        return "".join(metinler).strip()
     except (KeyError, IndexError) as hata:
         raise RuntimeError(f"Beklenmeyen Gemini yanıtı: {veri}") from hata
 

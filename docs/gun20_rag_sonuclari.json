@@ -1,0 +1,759 @@
+[
+  {
+    "id": 1,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "Fakülte dışında yaptırılan stajların toplam süresi en az kaç, en çok kaç haftadır?",
+    "beklenen_cevap": "En az 6, en çok 16 hafta (1 hafta = 5 iş günü).",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Fakülte dışında yaptırılan stajların toplam süresi en az 6 (altı), en çok 16 (onaltı) haftadır [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9192,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 3,
+        "chunk_index": 17,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.9192
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "Staj yeri bulma sorumluluğu kime aittir?",
+    "beklenen_cevap": "Öğrenciye aittir.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Staj yeri bulma sorumluluğu öğrenciye aittir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9014,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 4,
+        "chunk_index": 23,
+        "section": "DÖRDÜNCÜ BÖLÜM",
+        "score": 0.9014
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Staj defteri ne zamana kadar Bölüm Staj Komisyonu'na teslim edilmelidir?",
+    "beklenen_cevap": "Staj süresinin bitimini takip eden öğretim yarıyılının ilk 30 gününe kadar.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Öğrenci, staj süresinin bitimini takip eden öğretim yarıyılının ilk otuz (30) gününe kadar staj defterini Bölüm Staj Komisyonu'na teslim eder [2].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9236,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 4,
+        "chunk_index": 29,
+        "section": "ALTINCI BÖLÜM",
+        "score": 0.9073
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "Staj programlarında bir hafta kaç iş günü olarak kabul edilir?",
+    "beklenen_cevap": "5 iş günü.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Staj programlarında bir hafta beş iş günü olarak kabul edilir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9027,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 3,
+        "chunk_index": 19,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.9027
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Resmi ve dini bayram tatilleri staj süresinde iş günü sayılır mı?",
+    "beklenen_cevap": "Hayır, iş günü olarak kabul edilmez.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Resmi ve dini bayram tatilleri iş günü olarak kabul edilmez [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8852,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 3,
+        "chunk_index": 19,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.8852
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Bölüm Staj Komisyonu en az kaç üyeden oluşur?",
+    "beklenen_cevap": "En az üç üyeden oluşur.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Bölüm Staj Komisyonu en az üç üyeden oluşur [1, 4].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.926,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 2,
+        "chunk_index": 12,
+        "section": "İKİNCİ BÖLÜM",
+        "score": 0.926
+      },
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 1,
+        "chunk_index": 6,
+        "section": "BİRİNCİ BÖLÜM",
+        "score": 0.8818
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "Onaylı staj başvuru formu, staj başlama tarihinden en az kaç gün önce Öğrenci İşleri Birimi'ne teslim edilir?",
+    "beklenen_cevap": "En az yedi gün önce.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Onaylı staj başvuru formunun bir kopyası, staj başlama tarihinden en az yedi gün öncesinde Öğrenci İşleri Birimi'ne teslim edilir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9156,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 4,
+        "chunk_index": 27,
+        "section": "BEŞİNCİ BÖLÜM",
+        "score": 0.9156
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Stajda devamsızlık yapan öğrencinin staj süresine ne olur?",
+    "beklenen_cevap": "Devamsızlık süresi kadar iş günü staj süresine eklenir.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Mazeretli veya mazeretsiz devamsızlık süresi kadar iş günü staj süresine eklenir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.898,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 3,
+        "chunk_index": 21,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.898
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Staj defterinde düzeltme istenen öğrencinin düzeltmeyi yapması için ne kadar süresi vardır?",
+    "beklenen_cevap": "En geç bir ay içinde; aksi hâlde staj reddedilmiş sayılır.",
+    "beklenen_kaynak": "deu_muhendislik_staj_yonergesi.pdf",
+    "uretilen_cevap": "Staj defterinde düzeltme istenen öğrencinin en geç bir ay içinde istenen düzeltmeyi gerçekleştirmesi zorunludur [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9248,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "deu_muhendislik_staj_yonergesi.pdf",
+        "page": 4,
+        "chunk_index": 30,
+        "section": "ALTINCI BÖLÜM",
+        "score": 0.9248
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "SGK Bilgi Teknolojileri Genel Müdürlüğü hangi bilgi güvenliği standardını uygular?",
+    "beklenen_cevap": "ISO 27001 Bilgi Güvenliği Yönetim Sistemi (BGYS).",
+    "beklenen_kaynak": "sgk_bilgi_guvenligi_politikasi.pdf",
+    "uretilen_cevap": "SGK Bilgi Teknolojileri Genel Müdürlüğü, ISO 27001 Bilgi Güvenliği Yönetim Sistemi (BGYS) standardını uygular [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9039,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 3,
+        "chunk_index": 7,
+        "section": "3. POLİTİKA",
+        "score": 0.9039
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Bilgi güvenliği hangi üç temel unsurdan oluşur?",
+    "beklenen_cevap": "Gizlilik, bütünlük ve erişilebilirlik.",
+    "beklenen_kaynak": "sgk_bilgi_guvenligi_politikasi.pdf",
+    "uretilen_cevap": "Bilgi güvenliği, \"gizlilik\", \"bütünlük\" ve \"erişilebilirlik\" olmak üzere üç temel unsurdan meydana gelir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8965,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 3,
+        "chunk_index": 8,
+        "section": "3. POLİTİKA",
+        "score": 0.8965
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Sistemlere erişim için kullanılan şifreler hangi politikaya göre belirlenir?",
+    "beklenen_cevap": "Şifre Kullanım Politikası.",
+    "beklenen_kaynak": "sgk_bilgi_guvenligi_politikasi.pdf",
+    "uretilen_cevap": "Sistemlere erişim için kullanılan şifreler Şifre Kullanım Politikası'na göre belirlenir [1, 2].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.901,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 4,
+        "chunk_index": 11,
+        "section": "",
+        "score": 0.901
+      },
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 5,
+        "chunk_index": 16,
+        "section": "",
+        "score": 0.8847
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Ağa uzaktan erişim yetkisi verilen kişilerin uyması gereken kurallar hangi politikayla belirlenir?",
+    "beklenen_cevap": "Uzaktan Erişim Politikası.",
+    "beklenen_kaynak": "sgk_bilgi_guvenligi_politikasi.pdf",
+    "uretilen_cevap": "Ağa uzaktan erişim yetkisi verilen kişilerin uyması gereken kurallar Uzaktan Erişim Politikası ile belirlenir [1, 2].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8639,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 5,
+        "chunk_index": 16,
+        "section": "",
+        "score": 0.8639
+      },
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 5,
+        "chunk_index": 17,
+        "section": "",
+        "score": 0.8616
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Bilgi güvenliği politikasının amacı nedir?",
+    "beklenen_cevap": "İş sürekliliğini sağlamak ve bilgi güvenliği olaylarını engelleyerek riskleri en aza indirmek.",
+    "beklenen_kaynak": "sgk_bilgi_guvenligi_politikasi.pdf",
+    "uretilen_cevap": "Bilgi güvenliği politikasının amacı, iş sürekliliğini sağlamak ve potansiyel tehditlerin etkisini azaltmaktır [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8895,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "sgk_bilgi_guvenligi_politikasi.pdf",
+        "page": 3,
+        "chunk_index": 3,
+        "section": "1. AMAÇ",
+        "score": 0.8895
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "Bilgi edinme başvurusuna kaç iş günü içinde erişim sağlanır?",
+    "beklenen_cevap": "Onbeş iş günü içinde (bazı hâllerde otuz iş günü).",
+    "beklenen_kaynak": "bilgi_edinme_hakki_kanunu_4982.txt",
+    "uretilen_cevap": "Kurum ve kuruluşlar, başvuru üzerine istenen bilgi veya belgeye erişimi onbeş iş günü içinde sağlarlar [1]. Ancak istenen bilgi veya belgenin başka bir birimden sağlanması, başka bir kurumun görüşünün alınmasının gerekmesi veya başvuru içeriğinin birden fazla kuruluşu ilgilendirmesi durumlarında bu süre otuz iş günüdür [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8952,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "bilgi_edinme_hakki_kanunu_4982.txt",
+        "page": 1,
+        "chunk_index": 17,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.8952
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Bilgi edinme başvurusu reddedilen kişi kaç gün içinde Kurula itiraz edebilir?",
+    "beklenen_cevap": "Kararın tebliğinden itibaren onbeş gün içinde.",
+    "beklenen_kaynak": "bilgi_edinme_hakki_kanunu_4982.txt",
+    "uretilen_cevap": "Bilgi edinme başvurusu reddedilen kişi, kararın tebliğinden itibaren onbeş gün içinde Kurula itiraz edebilir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9374,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "bilgi_edinme_hakki_kanunu_4982.txt",
+        "page": 1,
+        "chunk_index": 21,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.9374
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "Bilgi Edinme Değerlendirme Kurulu itiraz üzerine kaç iş günü içinde karar verir?",
+    "beklenen_cevap": "Otuz iş günü içinde.",
+    "beklenen_kaynak": "bilgi_edinme_hakki_kanunu_4982.txt",
+    "uretilen_cevap": "Kurul, bu konudaki kararını otuz iş günü içinde verir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9001,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "bilgi_edinme_hakki_kanunu_4982.txt",
+        "page": 1,
+        "chunk_index": 21,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.9001
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "Kamu yararı gerektiğinde kişisel bilgilerin açıklanabilmesi için ilgili kişiye kaç gün önceden haber verilir?",
+    "beklenen_cevap": "En az yedi gün önceden haber verilerek yazılı rızası alınır.",
+    "beklenen_kaynak": "bilgi_edinme_hakki_kanunu_4982.txt",
+    "uretilen_cevap": "Kamu yararının gerektirdiği hâllerde kişisel bilgilerin açıklanabilmesi için ilgili kişiye en az yedi gün önceden haber verilir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9071,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "bilgi_edinme_hakki_kanunu_4982.txt",
+        "page": 1,
+        "chunk_index": 39,
+        "section": "DÖRDÜNCÜ BÖLÜM",
+        "score": 0.9071
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Devlet sırrı niteliğindeki gizlilik dereceli belgeler bilgi edinme hakkı kapsamında mıdır?",
+    "beklenen_cevap": "Hayır, kapsam dışındadır.",
+    "beklenen_kaynak": "bilgi_edinme_hakki_kanunu_4982.txt",
+    "uretilen_cevap": "Hayır, açıklanması hâlinde Devletin emniyetine, dış ilişkilerine, millî savunmasına ve millî güvenliğine açıkça zarar verecek ve niteliği itibarıyla Devlet sırrı olan gizlilik dereceli bilgi veya belgeler bilgi edinme hakkı kapsamında dışındadır [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8942,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "bilgi_edinme_hakki_kanunu_4982.txt",
+        "page": 1,
+        "chunk_index": 30,
+        "section": "DÖRDÜNCÜ BÖLÜM",
+        "score": 0.8942
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Derslere devam zorunluluğunda hangi oranda devamsızlık yapan öğrenci devamsız sayılır?",
+    "beklenen_cevap": "Teorik derslerin %30'undan, uygulama derslerinin %20'sinden fazlasına katılmayan öğrenci.",
+    "beklenen_kaynak": "idu_egitim_ogretim_yonetmeligi.docx",
+    "uretilen_cevap": "Teorik ders saatlerinin %30’undan, uygulama ders saatlerinin de %20’sinden fazlasına katılmayan öğrenci devamsız sayılır [3].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8948,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 57,
+        "section": "ÜÇÜNCÜ BÖLÜM",
+        "score": 0.8862
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Yarıyıl içi değerlendirmelerin başarı notuna katkısı yüzde kaç olabilir?",
+    "beklenen_cevap": "En az %40, en çok %60.",
+    "beklenen_kaynak": "idu_egitim_ogretim_yonetmeligi.docx",
+    "uretilen_cevap": "Yarıyıl içi değerlendirmelerin başarı notuna katkısı en az %40, en çok %60 olabilir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9098,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 78,
+        "section": "DÖRDÜNCÜ BÖLÜM",
+        "score": 0.9098
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "Bir yarıyıl kaç AKTS kredisine eşittir?",
+    "beklenen_cevap": "30 AKTS.",
+    "beklenen_kaynak": "idu_egitim_ogretim_yonetmeligi.docx",
+    "uretilen_cevap": "Bir yarıyıl, 30 AKTS kredisine veya bir akademik yılda üç yarıyıl eğitim görülmesi halinde 20 AKTS kredisine eşittir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8997,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 3,
+        "section": "BİRİNCİ BÖLÜM",
+        "score": 0.8997
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Mezun olmak için gereken genel ağırlıklı not ortalaması (GANO) kaçtır?",
+    "beklenen_cevap": "En az 2,00.",
+    "beklenen_kaynak": "idu_egitim_ogretim_yonetmeligi.docx",
+    "uretilen_cevap": "Mezun olmak için gereken genel ağırlıklı not ortalaması (GANO) en az 2,00 olmalıdır [2, 3].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9122,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 89,
+        "section": "DÖRDÜNCÜ BÖLÜM",
+        "score": 0.8969
+      },
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 94,
+        "section": "BEŞİNCİ BÖLÜM",
+        "score": 0.8897
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "Öğrenci toplamda en fazla kaç yarıyıl kaydını dondurabilir?",
+    "beklenen_cevap": "Toplamda en fazla dört yarıyıl.",
+    "beklenen_kaynak": "idu_egitim_ogretim_yonetmeligi.docx",
+    "uretilen_cevap": "Öğrenci toplamda en fazla dört yarıyıl kaydını dondurabilir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9163,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 108,
+        "section": "BEŞİNCİ BÖLÜM",
+        "score": 0.9163
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "Mazeret sınavı için mazeret belgesi kaç iş günü içinde öğrenci işlerine teslim edilmelidir?",
+    "beklenen_cevap": "On beş iş günü içinde.",
+    "beklenen_kaynak": "idu_egitim_ogretim_yonetmeligi.docx",
+    "uretilen_cevap": "Fakülte, yüksekokul ve meslek yüksekokullarında mazeretini gösterir belgenin, belgeyi aldığı tarihten itibaren on beş iş günü içerisinde bir dilekçe ile öğrenci işlerine teslim edilmesi gerekir [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9125,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "idu_egitim_ogretim_yonetmeligi.docx",
+        "page": 1,
+        "chunk_index": 73,
+        "section": "DÖRDÜNCÜ BÖLÜM",
+        "score": 0.9125
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "İTÜ'de lisans öğrencisi bir kitabı kaç gün süreyle ödünç alabilir?",
+    "beklenen_cevap": "15 gün (3 uzatma hakkı).",
+    "beklenen_kaynak": "itu_kutuphane_yararlanma.docx",
+    "uretilen_cevap": "Lisans öğrencileri bir kitabı 15 gün süreyle ödünç alabilir [4, 5].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8796,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 152,
+        "section": "3. KULLANICI HİZMETLERİ",
+        "score": 0.8724
+      },
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 37,
+        "section": "3. KULLANICI HİZMETLERİ",
+        "score": 0.8718
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "İTÜ kütüphanesinde zamanında iade edilmeyen yayınlar için gecikme cezası kaç TL'dir?",
+    "beklenen_cevap": "1-7 gün arası 5 TL, 8 gün ve sonrası 10 TL.",
+    "beklenen_kaynak": "itu_kutuphane_yararlanma.docx",
+    "uretilen_cevap": "Gününde iade edilmeyen yayınlar için 1-7 gün arası 5 TL, 8 gün ve sonrası için 10 TL gecikme cezası uygulanır [1]. Zamanında iade edilmeyen ders yayınları için ise saat başı gecikme ücreti 2 TL'dir [4].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9032,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 48,
+        "section": "3. KULLANICI HİZMETLERİ",
+        "score": 0.9032
+      },
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 89,
+        "section": "3. KULLANICI HİZMETLERİ",
+        "score": 0.8908
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "zorluk": "orta",
+    "dokumanda_var": true,
+    "soru": "İTÜ kütüphane kurallarına uymayanların üyeliği ne kadar süreyle askıya alınır?",
+    "beklenen_cevap": "1 ay süreyle.",
+    "beklenen_kaynak": "itu_kutuphane_yararlanma.docx",
+    "uretilen_cevap": "İTÜ kütüphane kurallarına uymayanlar, güçlük çıkaranlar, kütüphane çalışanlarının görev yapmasını engelleyenler, kütüphane içinde disiplini ve sükuneti bozanların üyelikleri 1 ay süre ile askıya alınır [1].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9401,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 13,
+        "section": "1. KÜTÜPHANE HİZMETLERİ VE YARARLANMA KOŞULLARI",
+        "score": 0.9401
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "zorluk": "zor",
+    "dokumanda_var": true,
+    "soru": "İTÜ'de lisans öğrencisi aynı anda toplam kaç yayın ödünç alabilir?",
+    "beklenen_cevap": "10 yayın.",
+    "beklenen_kaynak": "itu_kutuphane_yararlanma.docx",
+    "uretilen_cevap": "İTÜ'de lisans öğrencisi aynı anda toplam 10 yayın ödünç alabilir [4].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.8941,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 35,
+        "section": "3. KULLANICI HİZMETLERİ",
+        "score": 0.879
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "zorluk": "kolay",
+    "dokumanda_var": true,
+    "soru": "İTÜ kütüphanelerinde giriş ve ödünç verme işlemi hangi kartla yapılır?",
+    "beklenen_cevap": "Üniversite (İTÜ) kimlik kartı ile.",
+    "beklenen_kaynak": "itu_kutuphane_yararlanma.docx",
+    "uretilen_cevap": "Kütüphaneye giriş ve ödünç verme işlemi, üniversite kimlik kartı ile yapılmaktadır [1]. Ödünç Verme Hizmeti’nden yararlanılırken de İTÜ kimlik kartı kullanılmak zorundadır [2].",
+    "bulundu": true,
+    "eleme_nedeni": null,
+    "en_yuksek_skor": 0.9217,
+    "gosterilen_kaynaklar": [
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 5,
+        "section": "1. KÜTÜPHANE HİZMETLERİ VE YARARLANMA KOŞULLARI",
+        "score": 0.9217
+      },
+      {
+        "source": "itu_kutuphane_yararlanma.docx",
+        "page": 1,
+        "chunk_index": 33,
+        "section": "3. KULLANICI HİZMETLERİ",
+        "score": 0.9013
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "zorluk": "orta",
+    "dokumanda_var": false,
+    "soru": "Dokuz Eylül Üniversitesi'nde staj yapan öğrenciye maaş ödenir mi?",
+    "beklenen_cevap": "Dokümanda bulunamadı.",
+    "beklenen_kaynak": null,
+    "uretilen_cevap": "Bu bilgi dokümanda bulunamadı.",
+    "bulundu": false,
+    "eleme_nedeni": "llm_reddetti",
+    "en_yuksek_skor": 0.9106,
+    "gosterilen_kaynaklar": []
+  },
+  {
+    "id": 32,
+    "zorluk": "orta",
+    "dokumanda_var": false,
+    "soru": "SGK'da bilgi güvenliği ihlali yapan personele kaç TL para cezası uygulanır?",
+    "beklenen_cevap": "Dokümanda bulunamadı.",
+    "beklenen_kaynak": null,
+    "uretilen_cevap": "Bu bilgi dokümanda bulunamadı.",
+    "bulundu": false,
+    "eleme_nedeni": "llm_reddetti",
+    "en_yuksek_skor": 0.8926,
+    "gosterilen_kaynaklar": []
+  },
+  {
+    "id": 33,
+    "zorluk": "orta",
+    "dokumanda_var": false,
+    "soru": "İzmir Demokrasi Üniversitesi'nin yemekhanesinde öğle yemeği kaç TL'dir?",
+    "beklenen_cevap": "Dokümanda bulunamadı.",
+    "beklenen_kaynak": null,
+    "uretilen_cevap": "Bu bilgi dokümanda bulunamadı.",
+    "bulundu": false,
+    "eleme_nedeni": "llm_reddetti",
+    "en_yuksek_skor": 0.8482,
+    "gosterilen_kaynaklar": []
+  },
+  {
+    "id": 34,
+    "zorluk": "zor",
+    "dokumanda_var": false,
+    "soru": "İTÜ kütüphanesi hafta sonları saat kaça kadar açıktır?",
+    "beklenen_cevap": "Dokümanda bulunamadı.",
+    "beklenen_kaynak": null,
+    "uretilen_cevap": "Bu bilgi dokümanda bulunamadı.",
+    "bulundu": false,
+    "eleme_nedeni": "llm_reddetti",
+    "en_yuksek_skor": 0.8681,
+    "gosterilen_kaynaklar": []
+  },
+  {
+    "id": 35,
+    "zorluk": "kolay",
+    "dokumanda_var": false,
+    "soru": "Türkiye'nin başkenti neresidir?",
+    "beklenen_cevap": "Dokümanda bulunamadı.",
+    "beklenen_kaynak": null,
+    "uretilen_cevap": "Bu bilgi dokümanda bulunamadı.",
+    "bulundu": false,
+    "eleme_nedeni": "benzerlik_esigi",
+    "en_yuksek_skor": 0.7883,
+    "gosterilen_kaynaklar": []
+  },
+  {
+    "id": 36,
+    "zorluk": "kolay",
+    "dokumanda_var": false,
+    "soru": "Python programlama dilini kim geliştirmiştir?",
+    "beklenen_cevap": "Dokümanda bulunamadı.",
+    "beklenen_kaynak": null,
+    "uretilen_cevap": "Bu bilgi dokümanda bulunamadı.",
+    "bulundu": false,
+    "eleme_nedeni": "benzerlik_esigi",
+    "en_yuksek_skor": 0.7874,
+    "gosterilen_kaynaklar": []
+  }
+]
